@@ -7,6 +7,12 @@ A private, offline fitness and nutrition app for Android. Workouts with 3D exerc
 on-device meal scanner, water and activity tracking, progress charts and a light game layer. **It never goes online:**
 the APK has no internet permission, there are no accounts and everything stays on the phone.
 
+<p align="center">
+  <img src="docs/demo.gif" width="320" alt="3D exercise demos: a barbell squat, a dumbbell curl and a push-up, with the working muscles highlighted">
+  <br><sub>3D exercise demos with the working muscles highlighted (3D models from
+  <a href="https://github.com/cihataykas/talktofit-3d-exercises">TalktoFit</a>)</sub>
+</p>
+
 | Today | 3D exercise demo | Nutrition | Food calendar |
 |---|---|---|---|
 | ![Today](docs/screenshots/today.png) | ![3D exercise demo](docs/screenshots/exercise-3d.png) | ![Nutrition](docs/screenshots/nutrition.png) | ![Food calendar](docs/screenshots/food-diary.png) |
