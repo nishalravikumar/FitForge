@@ -1,0 +1,34 @@
+# dependencies (npm install recreates them)
+node_modules/
+
+# builds and APKs (share APKs as GitHub Releases instead)
+*.apk
+*.aab
+*.apk.sha256
+android/app/build/
+android/build/
+android/.gradle/
+android/.kotlin/
+android/app/.cxx/
+android/.idea/
+.expo/
+dist/
+web-build/
+
+# personal: this PC's paths, signing keys and passwords
+android/local.properties
+tools/local-paths.ps1
+*.jks
+*.keystore
+!android/app/debug.keystore
+*.dpapi
+.env*
+
+# optional Indian food model (non-commercial dataset licence; see THIRD_PARTY_NOTICES.md)
+assets/models/food/indian_food.tflite
+
+# editors and OS
+.vscode/
+*.log
+Thumbs.db
+.DS_Store

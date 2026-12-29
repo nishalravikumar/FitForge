@@ -1,0 +1,76 @@
+{
+  "expo": {
+    "name": "FitForge",
+    "slug": "fitforge-local",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0E0F13",
+    "splash": {
+      "backgroundColor": "#0E0F13"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.fitforge.local",
+      "infoPlist": {
+        "NSMotionUsageDescription": "FitForge reads your step count to track daily activity.",
+        "NSFaceIDUsageDescription": "FitForge can use Face ID to unlock the app."
+      }
+    },
+    "android": {
+      "package": "com.fitforge.local",
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "monochromeImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0E0F13"
+      },
+      "permissions": [
+        "android.permission.ACTIVITY_RECOGNITION",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT",
+        "android.permission.CAMERA"
+      ],
+      "blockedPermissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION"
+      ]
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-localization",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "FitForge can use Face ID to unlock the app."
+        }
+      ],
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "FitForge reads your step count to track daily activity."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "FitForge uses the camera to scan your meal and estimate its calories. Photos stay on your phone.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      "./plugins/withLocalStorageSize",
+      "expo-asset"
+    ]
+  }
+}
