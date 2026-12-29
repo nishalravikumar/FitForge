@@ -21,7 +21,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      # Gets the code with plain git: actions/checkout does not support repositories that use SHA-256 commit ids
+      - name: Get the code
+        run: |
+          sha="${{ github.sha }}"
+          if [ ${#sha} -eq 64 ]; then format=sha256; else format=sha1; fi
+          git init --object-format=$format .
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          git fetch --depth 1 origin "$sha"
+          git checkout --detach FETCH_HEAD
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -44,7 +52,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      # Gets the code with plain git: actions/checkout does not support repositories that use SHA-256 commit ids
+      - name: Get the code
+        run: |
+          sha="${{ github.sha }}"
+          if [ ${#sha} -eq 64 ]; then format=sha256; else format=sha1; fi
+          git init --object-format=$format .
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          git fetch --depth 1 origin "$sha"
+          git checkout --detach FETCH_HEAD
       - uses: actions/setup-node@v4
         with:
           node-version: 22
